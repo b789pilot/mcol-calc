@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark">
+  <title>MCOL Deadlines Calculator | Gullible Tree</title>
+  <meta name="description" content="Calculate deemed service, Acknowledgment of Service deadline, and defence deadlines for MCOL claims, with weekend and UK bank holiday adjustment." />
+
+  <link rel="stylesheet" href="./mcol-deadlines-calc.css">
+</head>
+
+<body>
+<div class="mcol-app" id="mcolApp">
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="site">Gullible Tree</div>
+        <h1>MCOL Deadlines Calculator</h1>
+        <p>Calculate deemed service and the standard AoS/Defence deadlines for a County Court claim issued via Money Claim Online, with weekend and UK bank holiday adjustment.</p>
+      </div>
+      <div style="margin-top:2px;">
+        <a href="/" aria-label="Back to Gullible Tree home">Home</a>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="grid">
+        <div class="panel">
+          <h2 class="sectionTitle">Enter claim details</h2>
+
+          <div class="row">
+            <div>
+              <label for="issueDate">Claim issue date (as shown on the claim form)</label>
+
+              <input type="text" id="issueDate" placeholder="Select a date" readonly>
+
+              <div id="issueDateSafariWrap" style="display:none; margin-top:6px;">
+                <div class="safari-date-grid">
+                  <div class="safari-date-col">
+                    <label for="issueDay" class="safari-date-label">Day</label>
+                    <select id="issueDay"></select>
+                  </div>
+
+                  <div class="safari-date-col">
+                    <label for="issueMonth" class="safari-date-label">Month</label>
+                    <select id="issueMonth"></select>
+                  </div>
+
+                  <div class="safari-date-col">
+                    <label for="issueYear" class="safari-date-label">Year</label>
+                    <select id="issueYear"></select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label for="region">Bank holiday region</label>
+              <select id="region">
+                <option value="england-and-wales">England &amp; Wales</option>
+                <option value="scotland">Scotland</option>
+                <option value="northern-ireland">Northern Ireland</option>
+              </select>
+            </div>
+
+            <div class="btnWrap">
+              <button id="calcBtn" type="button">Calculate deadlines</button>
+            </div>
+          </div>
+
+          <div id="err" class="err"></div>
+
+          <div id="out" class="results" role="region" aria-live="polite">
+            <div class="item">
+              <p class="k">Deemed date of service (issue date + 5 calendar days)</p>
+              <p class="v mono" id="svc"></p>
+            </div>
+
+            <div class="item">
+              <p class="k">Acknowledgment of Service deadline (14 days after service, adjusted)</p>
+              <p class="v mono" id="aos"></p>
+            </div>
+
+            <div class="item">
+              <p class="k">Defence deadline if no AoS (14 days after service, adjusted)</p>
+              <p class="v mono" id="def14"></p>
+            </div>
+
+            <div class="item">
+              <p class="k">Defence deadline if AoS filed (28 days after service, adjusted)</p>
+              <p class="v mono" id="def28"></p>
+            </div>
+          </div>
+
+          <div class="note">
+            Bank holidays are loaded from the GOV.UK bank holidays dataset and applied to the region selected.
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 class="sectionTitle">What the calculator assumes</h2>
+          <ul class="rules">
+            <li>Deemed service is calculated as issue date + 5 days (MCOL convention).</li>
+            <li>AoS deadline is 14 days after service.</li>
+            <li>Defence deadline is 14 days after service unless an AoS is filed, then 28 days after service.</li>
+            <li>If a deadline falls on a weekend or bank holiday, it rolls forward to the next working day.</li>
+          </ul>
+
+          <div class="disclaimer">
+            <strong>Important</strong>: This tool provides a procedural calculation only. It does not account for court orders, agreed extensions, defective service scenarios, or any case-specific directions. You remain responsible for verifying deadlines against the Civil Procedure Rules and your claim documents.
+          </div>
+
+          <footer>
+            Data source: GOV.UK bank holidays JSON (used for date adjustment only).
+          </footer>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="./mcol-deadlines-calc.js"></script>
+
+</body>
+</html>
